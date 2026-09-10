@@ -224,17 +224,16 @@ def self_check() -> None:
     b = 5
     mod = 10007
 
-    # cложение степеней: x^a * x^b = x^(a+b)
-    left_1 = (binary_pow(x, a, mod) * binary_pow(x, b, mod)) % mod
+    left_1 = (binary_pow(x, a, mod) * binary_pow(x, b, mod)) % mod #cложение степеней: x^a * x^b = x^(a+b)
     right_1 = binary_pow(x, a + b, mod)
     assert left_1 == right_1
 
-    # перемножение степеней: (x^a)^b = x^(a*b)
-    left_2 = binary_pow(binary_pow(x, a, mod), b, mod)
+    
+    left_2 = binary_pow(binary_pow(x, a, mod), b, mod) #перемножение степеней: (x^a)^b = x^(a*b)
     right_2 = binary_pow(x, a * b, mod)
     assert left_2 == right_2
 
-    # нейтральные элементы
+    #нейтральные элементы
     assert binary_pow(x, 0, mod) == 1
     assert binary_pow(x, 1, mod) == x % mod
 
