@@ -1,1 +1,1 @@
-# labs-algorithms
+# lab-1-algorithms
