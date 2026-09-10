@@ -12,7 +12,7 @@
 
     python scripts/generate_data.py --variant N --only arrays
 
-Запуск (N — ваш номер варианта):
+Запуск (N — ваш номер варианта):    
 
     python lab01-complexity-starter.py --variant N
 
@@ -200,6 +200,44 @@ def self_check() -> None:
 
     # TODO: добавить собственные проверки инвариантов и описать их в отчёте
     # (например: count_equal_pairs на массиве из попарно различных элементов = 0).
+
+    assert array_sum([]) == 0
+    a, b = [1, 2, 3], [4, 5]
+    assert array_sum(a + b) == array_sum(a) + array_sum(b)
+    assert array_sum([7] * 10) == 70
+
+    arr = [3, 1, 9, 4, 2]
+    m = array_max(arr)
+    
+    assert all(m >= x for x in arr) # верхнее ограничение
+    assert m in arr # принадлежность
+    assert array_max([x + 5 for x in arr]) == m + 5 # инвариант сдвига/масштабирования
+
+    n = 6
+    a, b = [1, 1, 2], [3, 3, 3]
+    assert count_equal_pairs([1, 2, 3, 4, 5]) == 0 # уникальные элементы
+    assert count_equal_pairs([4] * n) == n * (n - 1) // 2 # полный повтор (N * (N - 1) // 2)
+    assert count_equal_pairs(a + b) == count_equal_pairs(a) + count_equal_pairs(b) #нет пересечений между a и b
+
+    x = 3
+    a = 4
+    b = 5
+    mod = 10007
+
+    # cложение степеней: x^a * x^b = x^(a+b)
+    left_1 = (binary_pow(x, a, mod) * binary_pow(x, b, mod)) % mod
+    right_1 = binary_pow(x, a + b, mod)
+    assert left_1 == right_1
+
+    # перемножение степеней: (x^a)^b = x^(a*b)
+    left_2 = binary_pow(binary_pow(x, a, mod), b, mod)
+    right_2 = binary_pow(x, a * b, mod)
+    assert left_2 == right_2
+
+    # нейтральные элементы
+    assert binary_pow(x, 0, mod) == 1
+    assert binary_pow(x, 1, mod) == x % mod
+
     print("self_check: OK")
 
 
